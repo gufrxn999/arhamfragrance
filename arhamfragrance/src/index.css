@@ -1,0 +1,162 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Arham Perfumes - Luxury Design System */
+
+@layer base {
+  :root {
+    --background: 0 0% 98%;
+    --foreground: 0 0% 5%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 5%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 5%;
+
+    --primary: 0 0% 5%;
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: 45 100% 50%;
+    --secondary-foreground: 0 0% 5%;
+
+    --luxury-gold: 45 100% 50%;
+    --luxury-gold-light: 48 100% 60%;
+    --luxury-black: 0 0% 5%;
+    --luxury-white: 0 0% 98%;
+    --luxury-gray: 0 0% 25%;
+
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+
+    --accent: 45 100% 50%;
+    --accent-foreground: 0 0% 5%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 90%;
+    --input: 0 0% 95%;
+    --ring: 45 100% 50%;
+
+    --radius: 0.75rem;
+
+    /* Luxury Gradients */
+    --gradient-luxury: linear-gradient(135deg, hsl(var(--luxury-gold)), hsl(var(--luxury-black)));
+    --gradient-gold: linear-gradient(135deg, hsl(var(--luxury-gold-light)), hsl(var(--luxury-gold)));
+    --gradient-dark: linear-gradient(135deg, hsl(var(--luxury-black)), hsl(var(--luxury-gray)));
+
+    /* Shadows */
+    --shadow-luxury: 0 25px 50px -12px hsl(var(--luxury-black) / 0.25);
+    --shadow-gold: 0 20px 40px -12px hsl(var(--luxury-gold) / 0.3);
+
+    /* Transitions */
+    --transition-luxury: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 0 0% 5%;
+    --foreground: 0 0% 98%;
+
+    --card: 0 0% 8%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 0 0% 8%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 5%;
+
+    --secondary: 45 100% 45%;
+    --secondary-foreground: 0 0% 5%;
+
+    --luxury-gold: 45 100% 55%;
+    --luxury-gold-light: 48 100% 65%;
+    --luxury-black: 0 0% 5%;
+    --luxury-white: 0 0% 98%;
+    --luxury-gray: 0 0% 15%;
+
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 60%;
+
+    --accent: 45 100% 50%;
+    --accent-foreground: 0 0% 5%;
+
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 15%;
+    --input: 0 0% 12%;
+    --ring: 45 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* Luxury Typography */
+  .font-luxury {
+    font-family: 'Playfair Display', serif;
+  }
+
+  /* Custom Components */
+  .btn-luxury {
+    @apply bg-gradient-to-r from-amber-400 to-yellow-500 text-black font-semibold px-8 py-3 rounded-lg 
+           hover:from-yellow-500 hover:to-amber-400 transition-all duration-300 
+           shadow-lg hover:shadow-xl transform hover:-translate-y-1;
+  }
+
+  .card-luxury {
+    @apply bg-card border border-border rounded-xl p-6 shadow-lg 
+           hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1;
+  }
+
+  .text-gradient-gold {
+    @apply bg-gradient-to-r from-amber-400 to-yellow-500 bg-clip-text text-transparent;
+  }
+
+  /* Animations */
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  .animate-shimmer {
+    background: linear-gradient(90deg, transparent, hsl(var(--luxury-gold) / 0.3), transparent);
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+}
